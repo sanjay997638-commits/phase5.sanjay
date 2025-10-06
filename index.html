@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Store - Electronics</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f1f3f6;
+    }
+    header {
+      background: #2874f0;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .product {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .product:hover {
+      transform: scale(1.03);
+    }
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    .product h3 {
+      margin: 10px 0;
+      font-size: 16px;
+      color: #333;
+    }
+    .product p {
+      color: #2874f0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>🛍️ My Electronics Store</header>
+  <div class="container" id="product-list"></div>
+
+  <script>
+    // Define 24 products across categories
+    const products = [
+      // Phones
+      {id: 1, category: "phone", name: "iPhone 14 Pro", price: 120000, image: "https://m.media-amazon.com/images/I/61XO4bORHUL._SL1500_.jpg", description: "Apple iPhone 14 Pro with A16 Bionic, 48MP triple camera, 6.1-inch Super Retina XDR display."},
+      {id: 2, category: "phone", name: "Samsung Galaxy S23 Ultra", price: 115000, image: "https://m.media-amazon.com/images/I/61RZDb2mQxL._SL1500_.jpg", description: "Samsung flagship with 200MP camera, Snapdragon 8 Gen 2, S-Pen, 6.8-inch AMOLED display."},
+      {id: 3, category: "phone", name: "OnePlus 11 5G", price: 58000, image: "https://m.media-amazon.com/images/I/61amb0CfMGL._SL1500_.jpg", description: "OnePlus 11 with Snapdragon 8 Gen 2, 100W fast charging, and Hasselblad cameras."},
+      {id: 4, category: "phone", name: "Google Pixel 7 Pro", price: 82000, image: "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/h/y/5/-original-imahegqhd5wcv52u.jpeg?q=70", description: "Pixel 7 Pro with Google Tensor G2, best-in-class computational photography, 6.7-inch OLED."},
+
+      // Laptops
+      {id: 5, category: "laptop", name: "MacBook Air M2", price: 105000, image: "https://m.media-amazon.com/images/I/71vFKBpKakL._SL1500_.jpg", description: "Apple MacBook Air powered by M2 chip, 13.6-inch Retina display, fanless design."},
+      {id: 6, category: "laptop", name: "Asus ROG Strix G15", price: 95000, image: "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6466/6466550cv1d.jpg", description: "Gaming laptop with AMD Ryzen 9, NVIDIA RTX 4070, RGB keyboard."},
+      {id: 7, category: "laptop", name: "Dell XPS 13 Plus", price: 120000, image: "https://th.bing.com/th/id/OIP.-pZgwG2ci1Hb8oBak7360AHaHa?w=183&h=183&c=7&r=0&o=7&pid=1.7&rm=3", description: "Ultra-thin laptop with 12th Gen Intel Core i7, InfinityEdge OLED display."},
+      {id: 8, category: "laptop", name: "HP Spectre x360", price: 110000, image: "https://cdn.mos.cms.futurecdn.net/yF22kh5kVxM2dt2npcp8BG.jpg", description: "Premium 2-in-1 laptop with touchscreen, Intel Evo platform, 16GB RAM."},
+
+      // GPUs
+      {id: 9, category: "gpu", name: "NVIDIA RTX 4090", price: 180000, image: "https://th.bing.com/th/id/OIP.s0lss7VgjWd0RU9aHjtrlgHaGF?w=221&h=182&c=7&r=0&o=7&pid=1.7&rm=3", description: "Latest RTX 4090 with DLSS 3, 24GB GDDR6X, ultimate gaming & AI card."},
+      {id: 10, category: "gpu", name: "NVIDIA RTX 4080", price: 135000, image: "https://th.bing.com/th/id/OIP.looTNBmzo5y1ZRp3A7IUOwHaEK?w=336&h=180&c=7&r=0&o=7&pid=1.7&rm=3", description: "High-end RTX 4080 with 16GB GDDR6X, ray tracing & DLSS 3 support."},
+      {id: 11, category: "gpu", name: "AMD Radeon RX 7900 XT", price: 110000, image: "https://th.bing.com/th/id/OIP.HG7Di4OetJWEuSaXQUA2egHaEK?w=322&h=180&c=7&r=0&o=5&pid=1.7", description: "Powerful GPU with RDNA3 architecture, 20GB GDDR6, 4K gaming ready."},
+      {id: 12, category: "gpu", name: "NVIDIA RTX 4070 Ti", price: 95000, image: "https://tse3.mm.bing.net/th/id/OIP.qR2fNw3gZ_kenzQmu4SMjwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3", description: "NVIDIA RTX 4070 Ti with DLSS 3, great for high FPS 1440p & 4K gaming."},
+
+      // Smartwatches
+      {id: 13, category: "watch", name: "Apple Watch Series 8", price: 45000, image: "https://m.media-amazon.com/images/I/71fwbMm1NBL._SL1500_.jpg", description: "Advanced health sensors, crash detection, always-on Retina display."},
+      {id: 14, category: "watch", name: "Samsung Galaxy Watch 5 Pro", price: 32000, image: "https://th.bing.com/th/id/OIP.vufmMn0tAVAz9R3xHuu3TgHaEK?w=253&h=180&c=7&r=0&o=7&pid=1.7&rm=3", description: "Rugged smartwatch with GPS, sapphire crystal, long battery life."},
+      {id: 15, category: "watch", name: "Fitbit Sense 2", price: 25000, image: "https://th.bing.com/th/id/OIP.GrqSSE0ngicIsj_y-BTcRQHaEw?w=311&h=200&c=7&r=0&o=7&pid=1.7&rm=3", description: "Smart fitness watch with ECG, stress tracking, 6+ day battery."},
+      {id: 16, category: "watch", name: "Garmin Forerunner 955", price: 52000, image: "https://th.bing.com/th/id/OIP.cAMZHZNz_eNM8pj327K5SQAAAA?w=131&h=180&c=7&r=0&o=7&pid=1.7&rm=3", description: "Premium sports watch with solar charging, advanced GPS tracking."},
+
+      // Headsets
+      {id: 17, category: "headset", name: "Sony WH-1000XM5", price: 15000, image: "https://th.bing.com/th/id/OIP.5S8LuhkOtZcqKEOfWk2k-AHaHa?w=190&h=186&c=7&r=0&o=5&pid=1.7", description: "Industry-leading noise cancellation, 30hr battery, LDAC support."},
+      {id: 18, category: "headset", name: "Bose QuietComfort 45", price: 28000, image: "https://th.bing.com/th/id/OIP.LT7mjzgVYfAnrYU2sUvnYQHaEK?w=326&h=183&c=7&r=0&o=5&pid=1.7", description: "Comfortable wireless headphones with world-class ANC."},
+      {id: 19, category: "headset", name: "SteelSeries Arctis Nova Pro", price: 35000, image: "https://th.bing.com/th/id/OIP.0-ArrO2st-YQ4MuWwNqD9AHaDt?w=325&h=175&c=7&r=0&o=5&pid=1.7", description: "Premium gaming headset with Hi-Res audio and ANC."},
+      {id: 20, category: "headset", name: "HyperX Cloud II", price: 12000, image: "https://th.bing.com/th/id/OIP.45IPEMooyerAv6Nvnq2pwwHaHa?w=173&h=180&c=7&r=0&o=5&pid=1.7", description: "Durable gaming headset with 7.1 surround sound."},
+
+      // Cameras
+      {id: 21, category: "camera", name: "Canon EOS R10", price: 75000, image: "https://th.bing.com/th/id/OIP.aSsYep9GeKOq37M-qc5apwHaEK?w=288&h=180&c=7&r=0&o=7&pid=1.7&rm=3", description: "24MP APS-C mirrorless with advanced autofocus, 4K video."},
+      {id: 22, category: "camera", name: "Sony Alpha ZV-E10", price: 68000, image: "https://th.bing.com/th/id/OIP.-WXt6yjfW7_iZeL3P0iitgHaFj?w=216&h=180&c=7&r=0&o=5&pid=1.7hhttps://th.bing.com/th/id/OIP.0XmAYSJcPX5tTOK2jlcn-QHaEH?w=333&h=185&c=7&r=0&o=5&pid=1.7ttps://m.media-amazon.com/images/I/81zucS9xbyL._SL1500_.jpg", description: "Mirrorless camera designed for vloggers, 4K video, flip screen."},
+      {id: 23, category: "camera", name: "Nikon Z50", price: 72000, image: "https://th.bing.com/th/id/OIP.kvAxkt9jE6PJKDrXAiIVBQHaEK?w=326&h=183&c=7&r=0&o=5&pid=1.7", description: "20.9MP DX-format mirrorless with 11fps shooting, 4K UHD video."},
+      {id: 24, category: "camera", name: "Fujifilm X-S10", price: 95000, image: "https://th.bing.com/th/id/OIP.ecggqiWAP2wsU4LOWeds6wHaFk?w=198&h=180&c=7&r=0&o=5&pid=1.7", description: "Compact mirrorless with IBIS, film simulation modes, 4K recording."},
+    ];
+
+    const productList = document.getElementById("product-list");
+
+    // Save all products to localStorage for product.html use
+    localStorage.setItem("allProducts", JSON.stringify(products));
+
+    // Render products
+    products.forEach(product => {
+      const div = document.createElement("div");
+      div.classList.add("product");
+      div.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>₹${product.price}</p>
+      `;
+      div.onclick = () => {
+        // Save selected product
+        localStorage.setItem("selectedProduct", JSON.stringify(product));
+        window.location.href = "product.html";
+      };
+      productList.appendChild(div);
+    });
+  </script>
+</body>
+</html>
+

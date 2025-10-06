@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Shipping Address</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f1f3f6;
+    }
+    header {
+      background: #2874f0;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 500px;
+      background: white;
+      margin: 50px auto;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 18px;
+      background: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e64a19;
+    }
+    .secondary {
+      background: #2874f0;
+      margin-left: 10px;
+    }
+    .secondary:hover {
+      background: #0e5ecf;
+    }
+  </style>
+</head>
+<body>
+  <header>
+  📝 Shipping Address
+  <button style="float:right;background:#ff9800;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;"
+          onclick="window.location.href='cart.html'">🛒 Cart</button>
+</header>
+
+  <div class="container">
+    <h2>Enter Your Details</h2>
+    <form id="addressForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" required>
+
+      <label for="altPhone">Alternate Phone Number</label>
+      <input type="tel" id="altPhone">
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email">
+
+      <label for="address">Shipping Address</label>
+      <textarea id="address" rows="4" required></textarea>
+
+      <button type="submit">Confirm Purchase</button>
+    </form>
+
+    <button id="buyAnother" class="secondary">Buy Another Product</button>
+    <button id="viewCart" class="secondary">View Cart 🛒</button>
+  </div>
+
+  <script>
+    const product = JSON.parse(localStorage.getItem("selectedProduct"));
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const form = document.getElementById("addressForm");
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const altPhone = document.getElementById("altPhone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const address = document.getElementById("address").value.trim();
+
+      if(!name || !phone || !address){
+        alert("Please fill in all required fields!");
+        return;
+      }
+
+      // Save product + user details into cart
+      cart.push({
+        ...product,
+        customerName: name,
+        customerPhone: phone,
+        customerAltPhone: altPhone,
+        customerEmail: email,
+        customerAddress: address
+      });
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${product.name} has been added to your cart!`);
+
+      // Hide form and show action buttons
+      form.style.display = "none";
+      document.getElementById("buyAnother").style.display = "inline-block";
+      document.getElementById("viewCart").style.display = "inline-block";
+    });
+
+    // Initially hide buttons
+    document.getElementById("buyAnother").style.display = "none";
+    document.getElementById("viewCart").style.display = "none";
+
+    // Button actions
+    document.getElementById("buyAnother").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+    document.getElementById("viewCart").addEventListener("click", () => {
+      window.location.href = "cart.html";
+    });
+  </script>
+</body>
+</html>
